@@ -4,6 +4,11 @@
 	"name": "lavender",
 	"compatibility_date": "2025-12-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"observability": {
+		"enabled": true,
+		"logs": { "enabled": true, "head_sampling_rate": 0.1, "invocation_logs": true },
+		"traces": { "enabled": true, "head_sampling_rate": 0.01 }
+	},
 	"vars": {
 		"NEXT_PUBLIC_GA_MEASUREMENT_ID": "G-V3SZXC5409",
 		"NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAEUjgVwMgq6ynA3G",

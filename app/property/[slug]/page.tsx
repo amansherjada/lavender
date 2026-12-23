@@ -79,7 +79,11 @@ export default async function PropertyPage({ params }: PageProps) {
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(propertyJsonLd) }}
+        dangerouslySetInnerHTML={{
+          // Listing text is fed from Property Finder/KV. Escape HTML script
+          // delimiters so an upstream title or description cannot break out.
+          __html: JSON.stringify(propertyJsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <Navbar />
 

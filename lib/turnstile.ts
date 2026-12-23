@@ -15,12 +15,21 @@ export async function verifyTurnstileToken(
   const body = new URLSearchParams({ secret, response: token });
   if (remoteIp) body.set("remoteip", remoteIp);
 
-  const res = await fetch(
-    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-    { method: "POST", body }
-  );
-
-  if (!res.ok) return false;
-  const result = (await res.json()) as { success: boolean };
-  return result.success;
+  try {
+    const res = await fetch(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", body, signal: AbortSignal.timeout(8000) }
+    );
+    if (!res.ok) return false;
+    const result: unknown = await res.json();
+    return (
+      typeof result === "object" &&
+      result !== null &&
+      "success" in result &&
+      result.success === true
+    );
+  } catch {
+    // Fail closed when Turnstile is unavailable or its response is malformed.
+    return false;
+  }
 }
